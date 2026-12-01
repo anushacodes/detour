@@ -1,0 +1,21 @@
+{
+  "name": "detour",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "test": "pnpm --filter @detour/web test && uv run --project backend pytest backend/tests -c backend/pyproject.toml -q",
+    "test:e2e": "pnpm --filter @detour/web test:e2e",
+    "typecheck": "pnpm --filter @detour/web typecheck && uv run --project backend mypy backend/src backend/tests",
+    "lint": "pnpm --filter @detour/web lint && uv run --project backend ruff check backend",
+    "build": "pnpm --filter @detour/web build",
+    "contracts:generate": "node -e \"console.error('contracts:generate is implemented in T03 once packages/api-client exists.'); process.exit(1);\"",
+    "contracts:check": "node -e \"console.error('contracts:check is implemented in T03 once packages/api-client exists.'); process.exit(1);\"",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
+    "dev:services": "docker compose --project-directory . -f infra/compose.local.yml up -d",
+    "dev:stop": "docker compose --project-directory . -f infra/compose.local.yml down"
+  }
+}
