@@ -1,0 +1,77 @@
+# Local credentials. Commit only placeholder-filled environment templates.
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+
+# Dependencies, compiled output, and tool caches.
+node_modules/
+.next/
+next-env.d.ts
+dist/
+build/
+out/
+.turbo/
+.cache/
+.parcel-cache/
+.swc/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Python environments, bytecode, test/type-check caches, and local coverage.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Test runs and generated reports; keep test sources and snapshots.
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+
+# Local deployment metadata; keep deployment config and database migrations.
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Personal agent tooling and editor state; keep AGENTS.md and design-system/.
+/.agents/
+/.codex/
+/skills-lock.json
+/.vscode/
+/.idea/
+/.history/
+
+# Logs and temporary working files.
+*.log
+*.swp
+*.swo
+*~
+/.tmp/
+/tmp/
+
+# Operating system metadata.
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Project notes stay local; never stage or publish Markdown files.
+*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+/.superpowers/
+/.worktrees/
